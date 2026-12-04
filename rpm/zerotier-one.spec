@@ -22,6 +22,9 @@ capabilities and ease of use.
 %setup -q -n %{name}-%{version}/ZeroTierOne
 
 %build
+which -a cargo rustc || true
+rpm -qa | grep -iE 'rust|cargo' || true
+rpm -ql cargo rust || true
 export PATH="/usr/bin:$PATH"
 cargo --version
 rustc --version
