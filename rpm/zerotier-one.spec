@@ -19,30 +19,21 @@ ZeroTier creates peer to peer networks providing enterprise grade
 capabilities and ease of use.
 
 %prep
-%setup -q -n %{name}-%{version}
+%setup -q -n %{name}-%{version}/ZeroTierOne
 
 %build
 export PATH="/usr/bin:$PATH"
 cargo --version
 rustc --version
-%make_build -C ZeroTierOne
+%make_build
 
 %install
-%make_install -C ZeroTierOne DESTDIR=%{buildroot}
+%make_install DESTDIR=%{buildroot}
 install -d %{buildroot}%{_unitdir}
-install -m 0644 ZeroTierOne/debian/zerotier-one.service %{buildroot}%{_unitdir}/zerotier-one.service
-
-%post
-%systemd_post zerotier-one.service
-
-%preun
-%systemd_preun zerotier-one.service
-
-%postun
-%systemd_postun_with_restart zerotier-one.service
+install -m 0644 debian/zerotier-one.service %{buildroot}%{_unitdir}/zerotier-one.service
 
 %files
-%license ZeroTierOne/LICENSE.txt
+%license LICENSE.txt
 %{_unitdir}/zerotier-one.service
 %{_sbindir}/zerotier-one
 %{_sbindir}/zerotier-cli
