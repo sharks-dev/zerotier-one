@@ -21,8 +21,8 @@ capabilities and ease of use.
 %prep
 %setup -q -n %{name}-%{version}/ZeroTierOne
 mkdir -p rustybits/.cargo
-cp -a %{_sourcedir}/vendor rustybits/
-cp -f %{_sourcedir}/config.toml rustybits/.cargo/config.toml
+cp -a ../vendor rustybits/
+cp -f ../.cargo/config.toml rustybits/.cargo/config.toml
 
 %build
 export CARGO_NET_OFFLINE=true
