@@ -11,6 +11,8 @@ BuildRequires:  gcc-c++
 BuildRequires:  make
 BuildRequires:  openssl-devel
 BuildRequires:  systemd
+BuildRequires:  cargo
+BuildRequires:  rust
 
 %description
 ZeroTier creates peer to peer networks providing enterprise grade
@@ -20,6 +22,9 @@ capabilities and ease of use.
 %setup -q -n %{name}-%{version}
 
 %build
+export PATH="/usr/bin:$PATH"
+cargo --version
+rustc --version
 %make_build -C ZeroTierOne
 
 %install
