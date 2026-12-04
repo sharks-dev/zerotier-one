@@ -9,6 +9,8 @@ Source0:        %{name}-%{version}.tar.xz
 BuildRequires:  gcc
 BuildRequires:  gcc-c++
 BuildRequires:  make
+BuildRequires:  pkgconfig
+BuildRequires:  pkgconfig(openssl)
 BuildRequires:  openssl-devel
 BuildRequires:  systemd
 BuildRequires:  cargo
