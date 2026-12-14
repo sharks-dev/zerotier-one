@@ -28,22 +28,7 @@ cp -f ../.cargo/config.toml rustybits/.cargo/config.toml
 
 %build
 export CARGO_NET_OFFLINE=true
-%ifarch aarch64
-cat <<'EOF' > %{_builddir}/cc-i686-wrapper.sh
-#!/bin/sh
-args=""
-for arg in "$@"; do
-  case "$arg" in
-    -m32|-march=i686) ;;
-    *) args="$args \"$arg\"" ;;
-  esac
-done
-eval exec cc $args
-EOF
-chmod +x %{_builddir}/cc-i686-wrapper.sh
-export CC_i686_unknown_linux_gnu="%{_builddir}/cc-i686-wrapper.sh"
-%endif
-%make_build
+%make_build ZT_SSO_SUPPORTED=0
 
 %install
 %make_install DESTDIR=%{buildroot}
