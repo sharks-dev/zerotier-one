@@ -2,7 +2,7 @@ Name:           zerotier-one
 Version:        1.16.0
 Release:        1
 Summary:        ZeroTier network virtualization daemon
-License:        BSL-1.1
+License:        Apache-2.0
 URL:            https://www.zerotier.com/
 Source0:        %{name}-%{version}.tar.xz
 
